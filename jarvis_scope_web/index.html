@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis Spinor Scope</title>
+<style>
+:root{color-scheme:dark;--bg:#080e17;--panel:#101b29;--border:#2b4a60;--ink:#e5f6ff;--muted:#9ab6c7;--cyan:#83e5ff;--pink:#ffafd0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#162339,var(--bg) 67%);color:var(--ink);font:14px/1.5 system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:clamp(14px,3vw,40px)}header{display:flex;align-items:end;gap:16px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,6vw,4.8rem);line-height:.96;letter-spacing:-.055em}header p,.hint{color:var(--muted);margin-top:8px}.status{color:var(--cyan);font-family:ui-monospace,monospace}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);gap:12px}.panel{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--panel);min-width:0}.scene{position:relative;min-height:clamp(380px,54vw,650px);overflow:hidden;background:#06080d}.scene canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.scene .label{position:absolute;left:14px;top:14px;pointer-events:none;z-index:1;color:var(--cyan)}.scene .scene-note{position:absolute;bottom:12px;left:14px;color:var(--muted)}aside{display:grid;gap:12px;align-content:start}h2{font-size:1.05rem}h3{font-size:.88rem;color:var(--cyan)}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:9px;color:var(--muted);font-family:ui-monospace,monospace}#metrics b{color:var(--ink);font-weight:650}
+.trace{width:100%;height:126px;display:block;background:#090f1a;border-radius:5px;margin-top:7px}.hint{font-size:.8rem}.controls{margin-top:12px;display:flex;flex-wrap:wrap;gap:9px;align-items:end}label{display:grid;gap:3px;color:var(--muted);font-size:.8rem}button,select{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:#192d40;color:var(--ink);font:inherit}button{cursor:pointer}button:hover{border-color:var(--cyan)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button:disabled{opacity:.45}input{accent-color:var(--cyan);max-width:100px}details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;color:var(--ink)}details p{margin-top:.6rem}[hidden]{display:none!important}.legend{color:var(--pink)}@media(max-width:730px){.layout{grid-template-columns:1fr}.scene{min-height:380px}}
+#timeline{margin-bottom:12px}.timeline-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}.timeline-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}#timeline-tick{max-width:none;width:min(220px,45vw)}.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:7px;margin:10px 0}.signal{min-width:0;background:#090f1a;padding:7px 9px;border-radius:6px}.signal h3{display:flex;justify-content:space-between;gap:5px}.signal strong{color:var(--ink);font-family:ui-monospace,monospace}.signal svg{display:block;width:100%;height:50px}.timeline-events{list-style:none;display:flex;gap:6px;flex-wrap:wrap;padding:0;margin:8px 0 0}.timeline-events li{border:1px solid var(--border);border-radius:5px;padding:3px 7px;color:var(--muted);font-size:.8rem}
+#world-map{margin-bottom:12px}#map-rooms{margin-bottom:0}
+</style>
+<main>
+<header><div><h1>Jarvis Spinor Scope</h1><p>Penrose flagpole, linked Hopf fibers, and a trace of energy over time.</p></div><a class="status" href="/duet">Open Lonk duet</a><span class="status" id="status" role="status" aria-live="polite">Simulation</span></header>
+<section class="panel" id="timeline" aria-labelledby="timeline-title" hidden>
+<div class="timeline-head"><div><h2 id="timeline-title">Lonk timeline</h2><p class="hint" id="timeline-status">Waiting for world ticks</p></div>
+<div class="timeline-controls"><label id="agent-control" hidden>Lonk<select id="agent"></select></label><label>Inspect tick<input id="timeline-tick" type="range" min="0" max="0" value="0" disabled></label><button id="timeline-follow" type="button" disabled>Follow latest</button></div></div>
+<div class="signals" id="timeline-signals"></div>
+<p class="hint" id="timeline-context"></p>
+<p class="hint legend" id="timeline-shift" hidden></p>
+<ul class="timeline-events" id="timeline-events" aria-label="Recent actions and changes"></ul>
+</section>
+<section class="panel" id="world-map" aria-labelledby="world-map-title" hidden>
+<h2 id="world-map-title">Lonk world map</h2>
+<div class="signals" id="map-rooms"></div>
+</section>
+<div class="layout">
+<section class="panel scene" id="scene" aria-label="Rotatable three-dimensional Hopf fibers and spinor flagpole">
+<span class="label">HOPF FIBERS · FLAGPOLE</span><span class="scene-note" id="scene-note">Drag to orbit · scroll to zoom</span>
+</section>
+<aside>
+<section class="panel"><h2 id="readout-title">Simulated state</h2><div id="metrics"></div><p class="hint" id="encoding"></p></section>
+<section class="panel"><h3 id="energy-title">Energy over time</h3><canvas class="trace" id="energy" aria-label="Energy time trace"></canvas></section>
+<section class="panel"><h3 id="phase-title">Energy phase portrait</h3><canvas class="trace" id="phase" aria-label="Energy against change in energy"></canvas><p class="hint">Pink marks chat, blue marks world ticks, and gold marks exit decisions in live mode.</p></section>
+</aside>
+</div>
+<div class="panel controls">
+<label>Signal source<select id="source"><option value="simulation">Original simulation</option><option value="live">Live Jarvis</option></select></label>
+<label>Simulation regime<select id="preset"><option value="closed">Closed norm</option><option value="drain">Drain</option><option value="pump">Driven restoration</option><option value="surge">Boosted harmonics</option></select></label>
+<label>View<select id="view"><option value="both">Fibers and flag</option><option value="fibers">Fibers</option><option value="flag">Flagpole</option></select></label>
+<label>Harmonic<select id="harm"><option>1</option><option selected>3</option><option>6</option><option>9</option></select></label>
+<label>Rotation <input id="angle" type="range" min="0" max="720" step="1" value="0"></label>
+<button id="play" type="button">Pause simulation</button><button id="audio" type="button" aria-pressed="false">Enable audio</button>
+</div>
+<details class="panel"><summary>How to read the live instrument</summary><p>Jarvis exposes numeric samples when you talk or advance his world. His θ sets the displayed rotation angle. Reservoir magnitude scales the visual boost, and XEMBRA energy scales the rings. In flock mode, energy, reply style, and XEMBRA identity come from the shared session. The selected Lonk has individual state and reservoir activity. The energy portrait shows change since the preceding sample of the same activity. The simulated mode uses an independently driven norm.</p><p>The linking belongs to the rendered geometry. The harmonic control sets the display and audio harmonic. No commutator, memory link invariant, or multi-agent phase locking is measured here.</p></details>
+</main>
+<script src="three.min.js"></script><script src="orbit-controls.js"></script><script src="scope.js"></script>
+</html>

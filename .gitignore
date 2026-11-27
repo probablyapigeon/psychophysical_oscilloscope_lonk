@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.jsonl
+*.log
+*-save.json
+jarvis-duo/
+jarvis-flock/
+jarvis-library/
+jarvis_generated.py
+youtube.json
+youtube_credentials.json
