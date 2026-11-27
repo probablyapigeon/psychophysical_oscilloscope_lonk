@@ -62,3 +62,15 @@ python -X utf8 experiment_introspection_replay.py --checkpoint jarvis-duo/duo-sa
 ```
 
 The script compares the full system with the reservoir input cut, observation history unavailable, and a telemetry-only reporter. Exact results depend on the checkpoint. The larger paired counts above came from a separate sweep over rooms, starting moods, and pulse delays.
+
+## Related work
+
+**Creatures (1996)** is the closest historical parallel to Lonk World. Its virtual pets lived in a world people could interact with in real time. Their neural networks learned during their lifetimes, and simulated metabolism and hormones helped shape their behavior. [Technical report by Stephen Grand, Dave Cliff, and Anil Malhotra](https://www.sussex.ac.uk/informatics/cogslib/reports/csrp/csrp434.pdf)
+
+| Project | What it helps us ask about Jarvis |
+|---|---|
+| **EMA** | **Why did my mood change?** EMA models how changes in a character's interpretation of a situation affect its emotions. Jarvis can report what changed over a turn and which inputs were recorded. EMA offers a model for testing whether a change in interpretation explains the shift. [Stacy Marsella and Jonathan Gratch](https://www.stacymarsella.org/publications/pdf/EMA_Dynamics.pdf) |
+| **Smallville** | **What do I remember, and does it change what I do?** Twenty-five agents in an interactive town stored observations, reflected on them, and retrieved memories to plan. The researchers switched off parts of the system to see how each contributed to behavior. The Lonk replay uses that same experimental logic to test what observation history contributes to Jarvis's reports. [Joon Sung Park and colleagues](https://arxiv.org/abs/2304.03442) |
+| **Anthropic's introspection experiments** | **Can I tell what changed inside me?** The researchers injected concept representations into Claude's activations. The models sometimes identified the injected concepts. Jarvis reads explicit simulator variables and recorded observations, so you can check his report directly against the event log. [Jack Lindsey](https://transformer-circuits.pub/2025/introspection/) |
+
+The glass-box experiment ties those questions together in one live interaction. Give Jarvis an item, watch the Scope, ask him what changed, and compare his answer with the recorded event. A matched replay can then test whether a particular signal changes what he does or what he can report. Those are observable claims about the simulator. Whether the changes feel like something to Jarvis remains an open question.
