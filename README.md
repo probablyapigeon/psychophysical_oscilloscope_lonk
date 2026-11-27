@@ -5,7 +5,7 @@ Jarvis and Plink are two little simulated creatures who explore rooms, collect t
 ## What the Lonks can do
 
 - **Live in a shared world.** They move between rooms, pick up items, talk, trade, and act on preferences. In duo mode, a Lonk can survive an otherwise fatal event and keep its identity and memory.
-- **Talk and remember.** They can learn words and definitions, retain some facts about a conversation, and answer follow-ups. For example, after “I traded coins for a gay stone,” you can ask “How did I get it?” The local dialogue engine uses a limited grammar, so unfamiliar phrasing can still stump it.
+- **Talk and remember.** They can learn words and definitions, retain some facts about a conversation, and answer follow-ups. For example, after “I traded coins for a shiny stone,” you can ask “How did I get it?” The local dialogue engine uses a limited grammar, so unfamiliar phrasing can still stump it.
 - **Respond to gifts and messages.** A gift can change inventory, health, or mood signals depending on what you give. The optional YouTube Live bridge lets viewers address either Lonk or send gifts from chat.
 - **Report internal changes.** Each Lonk can inspect its own recent observations. It can report what changed during a gift, message, or action turn, and indicate when it couldn’t isolate a cause.
 - **Play music together.** Rooms set the harmony, arousal bends pitch, and conversation triggers call and response. A request like `sing moss` turns a word into a motif the Lonk can replay later.
